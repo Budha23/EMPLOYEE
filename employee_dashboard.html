@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>OmniPHyRoll | Employee Dashboard</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body class="bg-[#e8dcdb] min-h-screen flex font-sans">
+  <!-- Sidebar -->
+  <aside class="w-64 bg-[#f8f5f4] border-r border-gray-300 p-6 flex flex-col justify-between fixed inset-y-0 sidebar">
+    <div>
+      <div class="mb-10 flex flex-col items-center">
+        <h2 class="text-lg font-semibold text-pink-700">Ocean Bay ♥</h2>
+      </div>
+      <nav class="space-y-4">
+        <a href="employee_dashboard.html" class="flex items-center space-x-3 text-pink-600 font-semibold">
+          <i data-lucide="home"></i><span>Dashboard</span>
+        </a>
+        <a href="employee_profile.html" class="flex items-center space-x-3 text-gray-700 hover:text-pink-600">
+          <i data-lucide="user"></i><span>My Profile</span>
+        </a>
+        <a href="employee_time.html" class="flex items-center space-x-3 text-gray-700 hover:text-pink-600">
+          <i data-lucide="clock"></i><span>Time In/Out</span>
+        </a>
+        <a href="employee_attendance.html" class="flex items-center space-x-3 text-gray-700 hover:text-pink-600">
+          <i data-lucide="calendar"></i><span>Attendance</span>
+        </a>
+        <a href="employee_payroll.html" class="flex items-center space-x-3 text-gray-700 hover:text-pink-600">
+          <i data-lucide="file-text"></i><span>Payroll</span>
+        </a>
+      </nav>
+    </div>
+
+    <button id="logoutBtn" class="flex items-center space-x-3 text-gray-700 hover:text-pink-600 font-medium">
+      <i data-lucide="log-out"></i><span>Logout</span>
+    </button>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="ml-64 flex-1 p-6 sm:p-8">
+    <!-- Header -->
+    <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-6 gap-3">
+      <div>
+        <h1 class="text-2xl font-semibold text-gray-800">
+          Welcome, <span class="text-pink-600" id="employeeName">Employee</span>
+        </h1>
+        <p class="text-sm text-gray-500">Current work status overview</p>
+      </div>
+      <div class="bg-[#e9dada] px-4 py-2 rounded-lg flex items-center space-x-2">
+        <i data-lucide="user" class="text-gray-600"></i>
+        <span class="font-medium text-gray-700" id="employeeNameHeader">Employee</span>
+      </div>
+    </div>
+
+    <!-- Overview Cards -->
+    <section class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4 mb-6">
+      <div class="bg-white rounded-lg p-4 text-center shadow">
+        <h3 class="text-sm text-gray-500">Present</h3>
+        <p class="text-2xl font-bold text-gray-800">27</p>
+      </div>
+      <div class="bg-white rounded-lg p-4 text-center shadow">
+        <h3 class="text-sm text-gray-500">Late</h3>
+        <p class="text-2xl font-bold text-gray-800">2</p>
+      </div>
+      <div class="bg-white rounded-lg p-4 text-center shadow">
+        <h3 class="text-sm text-gray-500">Absent</h3>
+        <p class="text-2xl font-bold text-gray-800">3</p>
+      </div>
+      <div class="bg-white rounded-lg p-4 text-center shadow">
+        <h3 class="text-sm text-gray-500">Overtime</h3>
+        <p class="text-2xl font-bold text-gray-800">12 hrs</p>
+      </div>
+      <div class="bg-white rounded-lg p-4 text-center shadow">
+        <h3 class="text-sm text-gray-500">OT/Day</h3>
+        <p class="text-2xl font-bold text-gray-800">1.5 hrs</p>
+      </div>
+    </section>
+
+    <!-- Charts Section -->
+    <section class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-6">
+      <div class="bg-white rounded-xl shadow p-6">
+        <h2 class="text-lg font-semibold text-gray-800 mb-4">Attendance Overview</h2>
+        <canvas id="attendanceChart" class="w-full h-64"></canvas>
+      </div>
+      <div class="bg-white rounded-xl shadow p-6">
+        <h2 class="text-lg font-semibold text-gray-800 mb-4">Payroll Summary</h2>
+        <canvas id="payrollChart" class="w-full h-64"></canvas>
+      </div>
+    </section>
+
+    <!-- Lower Section -->
+    <section class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      <div class="bg-white p-5 rounded-lg shadow">
+        <h3 class="font-semibold text-gray-800 mb-2">My Schedule</h3>
+        <p class="text-sm text-gray-600">
+          May 25: 10:00 AM - 10:00 PM<br>
+          May 26: Day Off<br>
+          May 27: 8:00 AM - 5:00 PM<br>
+          May 28: 10:00 AM - 10:00 PM
+        </p>
+      </div>
+
+      <div class="bg-white p-5 rounded-lg shadow">
+        <h3 class="font-semibold text-gray-800 mb-2">Upcoming Events</h3>
+        <ul class="text-sm text-gray-600 space-y-1">
+          <li>✅ Seafood Buffet Night - June 2025</li>
+          <li>✅ Guest Chefs - July 2025</li>
+          <li>✅ Staff Meeting - May 28 @ 1PM</li>
+        </ul>
+      </div>
+
+      <div class="bg-white p-5 rounded-lg shadow">
+        <h3 class="font-semibold text-gray-800 mb-2">June 2025</h3>
+        <div class="grid grid-cols-7 text-center text-xs text-gray-700 gap-1">
+          <span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span>
+          <span></span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span>
+          <span>7</span><span>8</span><span>9</span><span>10</span><span>11</span><span>12</span><span>13</span>
+          <span>14</span><span>15</span><span>16</span><span>17</span><span class="bg-pink-300 rounded text-white">18</span><span>19</span><span>20</span>
+          <span>21</span><span>22</span><span>23</span><span>24</span><span>25</span><span>26</span><span>27</span>
+          <span>28</span><span>29</span><span>30</span>
+        </div>
+      </div>
+
+      <div class="bg-white p-5 rounded-lg shadow">
+        <h3 class="font-semibold text-gray-800 mb-2">Monthly Performance Rating</h3>
+        <canvas id="performanceChart" class="w-full h-56"></canvas>
+      </div>
+
+      <div class="bg-white p-5 rounded-lg shadow">
+        <h3 class="font-semibold text-gray-800 mb-2">Announcements</h3>
+        <ul class="text-sm text-gray-600 list-disc list-inside">
+          <li>Payroll Cutoff on June 1, 2025</li>
+          <li>Reminder: Meeting</li>
+        </ul>
+      </div>
+
+      <div class="bg-white p-5 rounded-lg shadow">
+        <h3 class="font-semibold text-gray-800 mb-2">Time Off Requests</h3>
+        <p class="text-sm text-gray-600">
+          4/02/2025 - <span class="text-green-600 font-medium">Approved</span><br>
+          4/05/2025 - <span class="text-green-600 font-medium">Approved</span><br>
+          5/25/2025 - <span class="text-yellow-600 font-medium">Pending</span>
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <!-- JS File -->
+  <script src="js/script.js"></script>
+  <!-- Keep your existing dashboard code as-is -->
+<!-- Just make sure to add this script to check login session -->
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  // Redirect to login if not logged in
+  if (localStorage.getItem("employeeLoggedIn") !== "true") {
+    window.location.href = "employee_login.html";
+    return;
+  }
+
+  // Logout button
+  const logoutBtn = document.getElementById("logoutBtn");
+  if (logoutBtn) {
+    logoutBtn.addEventListener("click", () => {
+      localStorage.removeItem("employeeLoggedIn");
+      window.location.href = "employee_login.html";
+    });
+  }
+});
+</script>
+</body>
+</html>

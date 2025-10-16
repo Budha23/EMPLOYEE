@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>OmniPHyRoll | Contact Us</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 flex flex-col min-h-screen">
+
+  <!-- Navbar -->
+  <header class="bg-white shadow-md sticky top-0 z-50">
+    <div class="container mx-auto flex justify-between items-center py-4 px-6">
+      <h1 class="text-xl font-bold text-pink-600">OCEAN BAY ♡</h1>
+      <nav class="space-x-6 text-gray-700 font-medium">
+        <a href="home.html" class="hover:text-green-600">Home</a>
+        <a href="#features" class="hover:text-green-600">Features</a>
+        <a href="#about" class="hover:text-green-600">About Us</a>
+        <a href="employee_contact.html" class="text-green-600 font-semibold">Contacts</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Contact Section -->
+  <section class="relative bg-cover bg-center flex-1" style="background-image: url('background.png');">
+    <div class="bg-black bg-opacity-50 min-h-[80vh] flex flex-col justify-center items-center px-6">
+      <div class="bg-white rounded-2xl shadow-xl p-8 w-full max-w-lg">
+        <h2 class="text-2xl font-bold text-center text-black-600 mb-6">Contact Us</h2>
+        <form class="space-y-4">
+          <div>
+            <label class="block text-sm font-medium text-gray-700">Name</label>
+            <input type="text" class="w-full border rounded-lg px-3 py-2 focus:outline-none focus:ring focus:ring-green-200" required>
+          </div>
+          <div>
+            <label class="block text-sm font-medium text-gray-700">Email</label>
+            <input type="email" class="w-full border rounded-lg px-3 py-2 focus:outline-none focus:ring focus:ring-green-200" required>
+          </div>
+          <div>
+            <label class="block text-sm font-medium text-gray-700">Subject</label>
+            <input type="text" class="w-full border rounded-lg px-3 py-2 focus:outline-none focus:ring focus:ring-green-200">
+          </div>
+          <div>
+            <label class="block text-sm font-medium text-gray-700">Message</label>
+            <textarea rows="4" class="w-full border rounded-lg px-3 py-2 focus:outline-none focus:ring focus:ring-green-200" required></textarea>
+          </div>
+          <button type="submit" class="w-full bg-green-500 hover:bg-green-600 text-white py-2 rounded-lg font-semibold shadow-md">
+            Send Message
+          </button>
+        </form>
+        <div class="mt-6 text-sm text-gray-600 space-y-1">
+          <p><strong>📍 Address:</strong> Ocean Bay Seafood Restaurant Dampa Seaside, Diosdado Macapagal, Pasay City, Metro ManilaPhilippines</p>
+          <p><strong>📧 Email:</strong> support@omniphyroll.com</p>
+          <p><strong>📞 Phone:</strong>09954977809</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-pink-100 text-center py-4 text-sm text-gray-600">
+    © 2025 OmniPHyRoll™. All rights reserved.
+  </footer>
+
+</body>
+</html>

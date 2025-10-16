@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Ocean Bay | Attendance History</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <!-- jsPDF & AutoTable -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.28/jspdf.plugin.autotable.min.js"></script>
+</head>
+<body class="bg-[#e8dcdb] min-h-screen flex font-sans">
+
+  <!-- Sidebar -->
+  <aside class="w-full md:w-64 bg-white shadow-lg p-6 md:h-screen fixed left-0 top-0">
+    <h2 class="text-2xl font-bold text-green-600 mb-8 text-center md:text-left">OCEAN BAY ♡</h2>
+    <nav class="space-y-2 text-center md:text-left">
+      <a href="employee_dashboard.html" class="block px-3 py-2 rounded-md hover:bg-green-50 transition duration-300">Dashboard</a>
+      <a href="employee_profile.html" class="block px-3 py-2 rounded-md hover:bg-green-50 transition duration-300">Profile</a>
+      <a href="employee_time.html" class="block px-3 py-2 rounded-md hover:bg-green-50 transition duration-300">Time In/Out</a>
+      <a href="employee_attendance.html" class="block px-3 py-2 rounded-md bg-green-100 text-green-600 font-semibold transition duration-300">Attendance</a>
+      <a href="employee_payroll.html" class="block px-3 py-2 rounded-md hover:bg-green-50 transition duration-300">Payroll</a>
+      <a href="employee_login.html" class="block px-3 py-2 rounded-md text-red-600 hover:bg-red-50 transition duration-300">Logout</a>
+    </nav>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="flex-1 ml-0 md:ml-64 flex justify-center items-center p-8 transition-all duration-300 ease-in-out">
+    <div class="bg-white rounded-lg shadow-md p-8 w-full max-w-4xl text-center">
+      <h2 class="text-2xl font-semibold text-gray-800 mb-6">Attendance History</h2>
+      
+      <div class="overflow-x-auto">
+        <table class="w-full text-center">
+          <thead>
+            <tr class="bg-gray-50">
+              <th class="px-6 py-3 text-sm font-semibold text-gray-800">Date</th>
+              <th class="px-6 py-3 text-sm font-semibold text-gray-800">Employee ID</th>
+              <th class="px-6 py-3 text-sm font-semibold text-gray-800">Shift Hours</th>
+              <th class="px-6 py-3 text-sm font-semibold text-gray-800">Shift Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="border-b border-gray-200">
+              <td class="px-6 py-4 text-gray-800">5/30/25</td>
+              <td class="px-6 py-4 text-gray-800">12345678</td>
+              <td class="px-6 py-4 text-gray-800">10hrs</td>
+              <td class="px-6 py-4 text-gray-800">Complete</td>
+            </tr>
+            <tr class="border-b border-gray-200">
+              <td class="px-6 py-4 text-gray-800">5/31/25</td>
+              <td class="px-6 py-4 text-gray-800">12345678</td>
+              <td class="px-6 py-4 text-gray-800">7hrs</td>
+              <td class="px-6 py-4 text-gray-800">Partial</td>
+            </tr>
+            <tr class="border-b border-gray-200">
+              <td class="px-6 py-4 text-gray-800">6/1/25</td>
+              <td class="px-6 py-4 text-gray-800">12345678</td>
+              <td class="px-6 py-4 text-gray-800">10hrs</td>
+              <td class="px-6 py-4 text-gray-800">Complete</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="flex justify-center space-x-3 mt-6">
+        <button class="exportCSV bg-green-200 hover:bg-green-300 text-gray-800 font-medium px-6 py-2 rounded flex items-center space-x-2 transition duration-300">
+          <i data-lucide="file-text" class="w-4 h-4"></i>
+          <span>Export as CSV</span>
+        </button>
+        <button class="exportPDF bg-green-200 hover:bg-green-300 text-gray-800 font-medium px-6 py-2 rounded flex items-center space-x-2 transition duration-300">
+          <i data-lucide="file-text" class="w-4 h-4"></i>
+          <span>Export as PDF</span>
+        </button>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    lucide.createIcons();
+  </script>
+  <script src="js/script.js"></script>
+</body>
+</html>
